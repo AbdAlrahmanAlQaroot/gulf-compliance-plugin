@@ -1,0 +1,9 @@
+{
+  "name": "gulf-compliance",
+  "displayName": "Gulf Compliance Checks",
+  "version": "0.1.0",
+  "description": "Deterministic ZATCA and UAE PINT-AE e-invoice checks and a personal-data field inventory for Gulf codebases. Not legal or tax advice.",
+  "author": { "name": "AbdAlrahmanAlQaroot" },
+  "license": "Apache-2.0",
+  "keywords": ["zatca", "pint-ae", "e-invoicing", "pdpl", "gulf"]
+}

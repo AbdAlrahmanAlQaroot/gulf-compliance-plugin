@@ -1,0 +1,244 @@
+{
+  "description": "Identifier vocabulary. Keywords are token sequences matched against identifier names, split on underscores, hyphens, case changes and digits.",
+  "entries": [
+    {
+      "group": "civil_id",
+      "keywords": [
+        "civil_id",
+        "civilid",
+        "paci_number"
+      ],
+      "entities": [
+        "KW_CIVIL_ID",
+        "OM_CIVIL_ID"
+      ],
+      "origin": "presidio-gulf"
+    },
+    {
+      "group": "cpr",
+      "keywords": [
+        "cpr",
+        "cpr_number"
+      ],
+      "entities": [
+        "BH_CPR"
+      ],
+      "origin": "presidio-gulf"
+    },
+    {
+      "group": "qid",
+      "keywords": [
+        "qid",
+        "qatar_id",
+        "qatari_id"
+      ],
+      "entities": [
+        "QA_QID"
+      ],
+      "origin": "presidio-gulf"
+    },
+    {
+      "group": "trn",
+      "keywords": [
+        "trn",
+        "tax_registration_number",
+        "tax_registration_no"
+      ],
+      "entities": [
+        "AE_TRN"
+      ],
+      "origin": "presidio-gulf"
+    },
+    {
+      "group": "cr",
+      "keywords": [
+        "cr_number",
+        "cr_no",
+        "commercial_registration",
+        "commercial_reg_no",
+        "commercial_registration_number"
+      ],
+      "entities": [
+        "SA_CR_NUMBER"
+      ],
+      "origin": "presidio-gulf"
+    },
+    {
+      "group": "vat",
+      "keywords": [
+        "vat_number",
+        "vat_no",
+        "vat_id",
+        "vat_registration_number"
+      ],
+      "entities": [
+        "SA_VAT_NUMBER"
+      ],
+      "origin": "presidio upstream pull request #2594 (not in presidio-gulf)"
+    },
+    {
+      "group": "national_id",
+      "keywords": [
+        "national_id",
+        "nationalid",
+        "national_id_number",
+        "nin"
+      ],
+      "entities": [
+        "SA_NATIONAL_ID"
+      ],
+      "origin": "presidio upstream pull request #2588 (not in presidio-gulf)"
+    },
+    {
+      "group": "iqama",
+      "keywords": [
+        "iqama",
+        "iqama_number",
+        "residence_permit_number"
+      ],
+      "entities": [
+        "SA_IQAMA"
+      ],
+      "origin": "presidio upstream pull request #2588 (not in presidio-gulf)"
+    },
+    {
+      "group": "emirates_id",
+      "keywords": [
+        "emirates_id",
+        "emiratesid",
+        "eid_number"
+      ],
+      "entities": [
+        "AE_EMIRATES_ID"
+      ],
+      "origin": "presidio upstream pull request #2588 (not in presidio-gulf)"
+    },
+    {
+      "group": "phone",
+      "keywords": [
+        "phone",
+        "phone_number",
+        "mobile",
+        "mobile_number",
+        "msisdn",
+        "whatsapp",
+        "whatsapp_number",
+        "contact_number"
+      ],
+      "entities": [
+        "GCC_PHONE_NUMBER",
+        "PHONE_NUMBER"
+      ],
+      "origin": "presidio-gulf and presidio built-in"
+    },
+    {
+      "group": "person",
+      "keywords": [
+        "first_name",
+        "last_name",
+        "full_name",
+        "given_name",
+        "family_name",
+        "surname",
+        "customer_name",
+        "employee_name",
+        "arabic_name",
+        "name_ar"
+      ],
+      "entities": [
+        "PERSON"
+      ],
+      "origin": "presidio built-in"
+    },
+    {
+      "group": "email",
+      "keywords": [
+        "email",
+        "email_address",
+        "e_mail"
+      ],
+      "entities": [
+        "EMAIL_ADDRESS"
+      ],
+      "origin": "presidio built-in"
+    },
+    {
+      "group": "iban",
+      "keywords": [
+        "iban",
+        "iban_number"
+      ],
+      "entities": [
+        "IBAN_CODE"
+      ],
+      "origin": "presidio built-in"
+    },
+    {
+      "group": "card",
+      "keywords": [
+        "card_number",
+        "credit_card",
+        "cc_number",
+        "cvv",
+        "pan_number"
+      ],
+      "entities": [
+        "CREDIT_CARD"
+      ],
+      "origin": "presidio built-in"
+    },
+    {
+      "group": "location",
+      "keywords": [
+        "street_name",
+        "street_address",
+        "home_address",
+        "postal_code",
+        "zip_code",
+        "latitude",
+        "longitude",
+        "national_address"
+      ],
+      "entities": [
+        "LOCATION"
+      ],
+      "origin": "presidio built-in"
+    },
+    {
+      "group": "birth",
+      "keywords": [
+        "date_of_birth",
+        "birth_date",
+        "birthdate",
+        "dob"
+      ],
+      "entities": [
+        "DATE_TIME"
+      ],
+      "origin": "presidio built-in"
+    },
+    {
+      "group": "ip",
+      "keywords": [
+        "ip_address",
+        "client_ip",
+        "remote_ip"
+      ],
+      "entities": [
+        "IP_ADDRESS"
+      ],
+      "origin": "presidio built-in"
+    },
+    {
+      "group": "passport",
+      "keywords": [
+        "passport_number",
+        "passport_no"
+      ],
+      "entities": [
+        "PASSPORT_NUMBER"
+      ],
+      "origin": "not a presidio-gulf entity"
+    }
+  ]
+}

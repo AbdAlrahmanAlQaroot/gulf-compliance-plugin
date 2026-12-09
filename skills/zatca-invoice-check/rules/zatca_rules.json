@@ -1,0 +1,373 @@
+{
+  "description": "Rules implemented by check_zatca_invoice.py. A subset of the official ZATCA rules; the official SDK is the authority.",
+  "rules": [
+    {
+      "id": "BR-02",
+      "title": "Invoice number (BT-1) must exist",
+      "spec_ref": "BT-1",
+      "source": "EN 16931 UBL Schematron (SDK Data/Rules/schematrons/CEN-EN16931-UBL.xsl)",
+      "severity": "error",
+      "group": "base"
+    },
+    {
+      "id": "BR-03",
+      "title": "Issue date (BT-2) must exist",
+      "spec_ref": "BT-2",
+      "source": "EN 16931 UBL Schematron (SDK Data/Rules/schematrons/CEN-EN16931-UBL.xsl)",
+      "severity": "error",
+      "group": "base"
+    },
+    {
+      "id": "BR-05",
+      "title": "Document currency code (BT-5) must exist",
+      "spec_ref": "BT-5",
+      "source": "EN 16931 UBL Schematron (SDK Data/Rules/schematrons/CEN-EN16931-UBL.xsl)",
+      "severity": "error",
+      "group": "base"
+    },
+    {
+      "id": "BR-06",
+      "title": "Seller name (BT-27) must exist",
+      "spec_ref": "BT-27",
+      "source": "EN 16931 UBL Schematron (SDK Data/Rules/schematrons/CEN-EN16931-UBL.xsl)",
+      "severity": "error",
+      "group": "base"
+    },
+    {
+      "id": "BR-CO-10",
+      "title": "Sum of line net amounts must equal LineExtensionAmount (BT-106)",
+      "spec_ref": "BT-106",
+      "source": "EN 16931 UBL Schematron (SDK Data/Rules/schematrons/CEN-EN16931-UBL.xsl)",
+      "severity": "error",
+      "group": "arithmetic"
+    },
+    {
+      "id": "BR-CO-13",
+      "title": "TaxExclusiveAmount = sum of lines - document allowances + document charges",
+      "spec_ref": "BT-109",
+      "source": "EN 16931 UBL Schematron (SDK Data/Rules/schematrons/CEN-EN16931-UBL.xsl)",
+      "severity": "error",
+      "group": "arithmetic"
+    },
+    {
+      "id": "BR-CO-15",
+      "title": "TaxInclusiveAmount = TaxExclusiveAmount + total VAT",
+      "spec_ref": "BT-112",
+      "source": "EN 16931 UBL Schematron (SDK Data/Rules/schematrons/CEN-EN16931-UBL.xsl)",
+      "severity": "error",
+      "group": "arithmetic"
+    },
+    {
+      "id": "BR-KSA-02",
+      "title": "InvoiceTypeCode name (KSA-2) must be at most 7 characters",
+      "spec_ref": "KSA-2",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "header"
+    },
+    {
+      "id": "BR-KSA-03",
+      "title": "UUID (KSA-1) must exist and be at most 36 characters",
+      "spec_ref": "KSA-1",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "header"
+    },
+    {
+      "id": "BR-KSA-04",
+      "title": "Issue date (BT-2) must not be in the future",
+      "spec_ref": "BT-2",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "header"
+    },
+    {
+      "id": "BR-KSA-05",
+      "title": "InvoiceTypeCode (BT-3) must be 388, 386, 383 or 381",
+      "spec_ref": "BT-3",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "header"
+    },
+    {
+      "id": "BR-KSA-06",
+      "title": "Transaction code (KSA-2) must be NNPNESB: NN is 01 or 02, other positions 0 or 1",
+      "spec_ref": "KSA-2",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "header"
+    },
+    {
+      "id": "BR-KSA-07",
+      "title": "Self billing (KSA-2 position 7) not allowed for export invoices (position 5)",
+      "spec_ref": "KSA-2",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "header"
+    },
+    {
+      "id": "BR-KSA-08",
+      "title": "Seller identification (BT-29) once, scheme in CRN MOM MLS SAG OTH, alphanumeric",
+      "spec_ref": "BT-29",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-09",
+      "title": "Seller address must have street, building number, additional number, postal code, city, district, country",
+      "spec_ref": "BG-5",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-37",
+      "title": "Seller building number (KSA-17) must be 4 digits",
+      "spec_ref": "KSA-17",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-38",
+      "title": "Seller country code (BT-40) must be SA",
+      "spec_ref": "BT-40",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-39",
+      "title": "Seller VAT number (BT-31) or group VAT number (KSA-18) must exist",
+      "spec_ref": "BT-31",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-40",
+      "title": "Seller VAT number must be 15 digits, first and last digit 3",
+      "spec_ref": "BT-31",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-64",
+      "title": "Seller additional number (KSA-23) must be 4 digits",
+      "spec_ref": "KSA-23",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-66",
+      "title": "Seller postal code (BT-38) must be 5 digits",
+      "spec_ref": "BT-38",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "seller"
+    },
+    {
+      "id": "BR-KSA-10",
+      "title": "Buyer address must have street, city, postal code, country on standard invoices (01)",
+      "spec_ref": "BG-8",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "buyer"
+    },
+    {
+      "id": "BR-KSA-14",
+      "title": "Buyer identification (BT-46), when present, scheme in NAT IQA PAS CRN MOM MLS SAG GCC OTH, alphanumeric",
+      "spec_ref": "BT-46",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "buyer"
+    },
+    {
+      "id": "BR-KSA-44",
+      "title": "Buyer VAT number (BT-48) on non-export invoices must be 15 digits, first and last digit 3",
+      "spec_ref": "BT-48",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "buyer"
+    },
+    {
+      "id": "BR-KSA-46",
+      "title": "Buyer VAT number must not exist on export invoices",
+      "spec_ref": "BT-48",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "buyer"
+    },
+    {
+      "id": "BR-KSA-49",
+      "title": "VATEX-SA-EDU or VATEX-SA-HEA requires buyer ID with scheme NAT",
+      "spec_ref": "BT-121",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "buyer"
+    },
+    {
+      "id": "BR-KSA-63",
+      "title": "Buyer country SA requires full buyer address including additional number",
+      "spec_ref": "BG-8",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "buyer"
+    },
+    {
+      "id": "BR-KSA-67",
+      "title": "Buyer postal code (BT-53) must be 5 digits when buyer country is SA",
+      "spec_ref": "BT-53",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "buyer"
+    },
+    {
+      "id": "BR-KSA-15",
+      "title": "Tax invoice (388, 01) must have supply date (KSA-5)",
+      "spec_ref": "KSA-5",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "dates"
+    },
+    {
+      "id": "BR-KSA-35",
+      "title": "Supply end date (KSA-24) requires supply date (KSA-5)",
+      "spec_ref": "KSA-24",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "dates"
+    },
+    {
+      "id": "BR-KSA-36",
+      "title": "Supply end date must be after supply date",
+      "spec_ref": "KSA-24",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "dates"
+    },
+    {
+      "id": "BR-KSA-16",
+      "title": "Payment means code (BT-81) must be 10, 30, 42, 48 or 1; required on standard invoices",
+      "spec_ref": "BT-81",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "payment"
+    },
+    {
+      "id": "BR-KSA-17",
+      "title": "Credit and debit notes (381, 383) must have a reason (KSA-10)",
+      "spec_ref": "KSA-10",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "note"
+    },
+    {
+      "id": "BR-KSA-56",
+      "title": "Credit and debit notes must have billing reference ID (BT-25)",
+      "spec_ref": "BT-25",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "note"
+    },
+    {
+      "id": "BR-KSA-33",
+      "title": "Invoice counter value (KSA-16) must exist",
+      "spec_ref": "KSA-16",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "chain"
+    },
+    {
+      "id": "BR-KSA-34",
+      "title": "Invoice counter value (KSA-16) must be digits only",
+      "spec_ref": "KSA-16",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "chain"
+    },
+    {
+      "id": "BR-KSA-61",
+      "title": "Previous invoice hash (KSA-13) must exist",
+      "spec_ref": "KSA-13",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "chain"
+    },
+    {
+      "id": "BR-KSA-26",
+      "title": "Previous invoice hash must be base64 of a SHA-256 value",
+      "spec_ref": "KSA-13",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "chain"
+    },
+    {
+      "id": "BR-KSA-68",
+      "title": "Tax currency code (BT-6) must exist",
+      "spec_ref": "BT-6",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "header"
+    },
+    {
+      "id": "BR-KSA-69",
+      "title": "Zero-rated (Z) VAT breakdown requires exemption reason code (BT-121) and text (BT-120)",
+      "spec_ref": "BT-118",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "tax"
+    },
+    {
+      "id": "BR-KSA-50",
+      "title": "Line VAT amount (KSA-11) = line net amount x line VAT rate / 100",
+      "spec_ref": "KSA-11",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "line"
+    },
+    {
+      "id": "BR-KSA-51",
+      "title": "Line amount with VAT (KSA-12) = line net amount + line VAT amount",
+      "spec_ref": "KSA-12",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "line"
+    },
+    {
+      "id": "BR-KSA-52",
+      "title": "Line VAT amount (KSA-11) mandatory on standard invoices (01)",
+      "spec_ref": "KSA-11",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "line"
+    },
+    {
+      "id": "BR-KSA-53",
+      "title": "Line amount with VAT (KSA-12) mandatory on standard invoices (01)",
+      "spec_ref": "KSA-12",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "line"
+    },
+    {
+      "id": "BR-KSA-27",
+      "title": "QR code (KSA-14) must exist and be base64",
+      "spec_ref": "KSA-14",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "signing"
+    },
+    {
+      "id": "BR-KSA-60",
+      "title": "Cryptographic stamp (KSA-15) must exist on simplified invoices (02)",
+      "spec_ref": "KSA-15",
+      "source": "ZATCA E-invoice Validation Rules, Schematron 20210819 (SDK 3.x Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl)",
+      "severity": "error",
+      "group": "signing"
+    }
+  ]
+}

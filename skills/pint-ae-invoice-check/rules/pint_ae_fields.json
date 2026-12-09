@@ -1,0 +1,138 @@
+{
+  "description": "Field checklist used when the uae-einvoice validator is not available. Much weaker than the official Schematron rules.",
+  "fields": [
+    {
+      "id": "PINT-AE-F01",
+      "title": "CustomizationID must be urn:peppol:pint:billing-1@ae-1",
+      "spec_ref": "IBT-024",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F02",
+      "title": "ProfileID must be urn:peppol:bis:billing",
+      "spec_ref": "IBT-023",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F03",
+      "title": "ProfileExecutionID must be 8 characters, each 0 or 1 (transaction type flags)",
+      "spec_ref": "BTAE-02",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F04",
+      "title": "Invoice number must exist",
+      "spec_ref": "IBT-001",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F05",
+      "title": "UUID must exist",
+      "spec_ref": "BTAE-07",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F06",
+      "title": "Issue date must exist",
+      "spec_ref": "IBT-002",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F07",
+      "title": "Document type code must be 380 or 480 (invoice), 381 or 81 (credit note)",
+      "spec_ref": "IBT-003",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F08",
+      "title": "Document currency code must exist",
+      "spec_ref": "IBT-005",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F09",
+      "title": "Seller endpoint ID with schemeID must exist",
+      "spec_ref": "IBT-034",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F10",
+      "title": "Seller legal name must exist",
+      "spec_ref": "IBT-027",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F11",
+      "title": "Seller tax registration number must be 15 digits",
+      "spec_ref": "IBT-031",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F12",
+      "title": "Seller address needs street, city, emirate code (CountrySubentity) and country AE",
+      "spec_ref": "IBG-05",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F13",
+      "title": "Buyer name must exist",
+      "spec_ref": "IBT-044",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F14",
+      "title": "Buyer address needs city and country",
+      "spec_ref": "IBG-08",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F15",
+      "title": "Document level TaxTotal with TaxAmount must exist",
+      "spec_ref": "IBT-110",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F16",
+      "title": "LegalMonetaryTotal needs LineExtensionAmount, TaxExclusiveAmount, TaxInclusiveAmount, PayableAmount",
+      "spec_ref": "IBG-22",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F17",
+      "title": "At least one line, each with ID, quantity, LineExtensionAmount, Price, Item name and tax category",
+      "spec_ref": "IBG-25",
+      "severity": "error",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F18",
+      "title": "VAT category code should be one of S, E, O, AE, Z, N",
+      "spec_ref": "IBT-118",
+      "severity": "warning",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F19",
+      "title": "Credit note should reference the original invoice (BillingReference)",
+      "spec_ref": "IBT-025",
+      "severity": "warning",
+      "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    }
+  ]
+}

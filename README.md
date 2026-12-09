@@ -1,5 +1,7 @@
 # gulf-compliance
 
+Status: early and unreleased (version 0.1.0). Not published to any marketplace. Expect rule gaps and changes.
+
 A Claude Code plugin with three skills for Gulf-region projects: ZATCA e-invoice checks, UAE PINT-AE e-invoice checks, and a personal-data field inventory. Unofficial. Personal open-source project, not affiliated with ZATCA, the UAE Ministry of Finance, the Federal Tax Authority, Peppol or any employer.
 
 ## Disclaimers
@@ -15,15 +17,16 @@ A Claude Code plugin with three skills for Gulf-region projects: ZATCA e-invoice
 - `pint-ae-invoice-check`: `scripts/pint_ae_check.py`. If the optional `uae-einvoice` CLI is found (`UAE_EINVOICE_CLI`, `--cli`, or `uae-einvoice` on `PATH`; needs JDK 21) it runs `uae-einvoice validate --json`, which applies the official PINT-AE XSD and Schematron rules. Without it, a field checklist (`rules/pint_ae_fields.json`) runs and the report says official validation did not run.
 - `gulf-pii-inventory`: `scripts/pii_inventory.py`. Lists where personal-data field names appear in schemas, migrations, DTOs and config, using the entity names of `presidio-gulf` (`KW_CIVIL_ID`, `BH_CPR`, `QA_QID`, `OM_CIVIL_ID`, `AE_TRN`, `SA_CR_NUMBER`, `GCC_PHONE_NUMBER`) plus Presidio built-ins and entities from upstream Presidio pull requests. Name-based only; no values are read or printed; no compliance verdicts.
 
-## Use
+## Install
 
-Not published or registered anywhere. To try it locally, point Claude Code at the directory:
+Not published to any marketplace. Clone and point Claude Code at the directory:
 
 ```
-claude --plugin-dir /path/to/gulf-compliance-plugin
+git clone https://github.com/AbdAlrahmanAlQaroot/gulf-compliance-plugin
+claude --plugin-dir ./gulf-compliance-plugin
 ```
 
-The scripts also run on their own:
+The scripts need Python 3 only and also run on their own:
 
 ```
 python3 skills/zatca-invoice-check/scripts/check_zatca_invoice.py samples/ --markdown zatca-report.md
@@ -32,6 +35,18 @@ python3 skills/gulf-pii-inventory/scripts/pii_inventory.py . --markdown pii-inve
 ```
 
 Exit codes: 0 clean, 1 findings, 2 unreadable input or tool failure.
+
+## Optional: official PINT-AE validation
+
+Build the [uae-einvoice](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice) CLI from source (it needs JDK 21 and is not on Maven Central yet), then set `UAE_EINVOICE_CLI` to it, pass `--cli`, or put it on `PATH`.
+
+## Tests
+
+```
+python3 -m unittest discover -s tests -v
+```
+
+The test that runs the real uae-einvoice CLI is skipped when the CLI is absent.
 
 ## Safety
 

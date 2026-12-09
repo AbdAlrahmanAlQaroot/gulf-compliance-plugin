@@ -98,8 +98,8 @@ def checklist(root, kind):
                 if text(addr, path) is None:
                     fail("PINT-AE-F12", f"seller address {label} is missing")
             country = text(addr, "cac:Country/cbc:IdentificationCode")
-            if country != "AE":
-                fail("PINT-AE-F12", f"seller country is {country!r}, expected AE")
+            if country is None:
+                fail("PINT-AE-F12", "seller country code is missing")
     if buyer is None:
         fail("PINT-AE-F13", "AccountingCustomerParty is missing")
     else:
@@ -132,6 +132,11 @@ def checklist(root, kind):
     for cat in root.findall("cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID", NS):
         if (cat.text or "").strip() not in {"S", "E", "O", "AE", "Z", "N"}:
             fail("PINT-AE-F18", f"VAT category code {(cat.text or '').strip()!r}")
+    if code in {"480", "81"}:
+        cats = {(c.text or "").strip() for c in root.findall(".//cac:ClassifiedTaxCategory/cbc:ID", NS)}
+        bad = sorted(cats - {"E", "O", "Z"})
+        if bad:
+            fail("PINT-AE-F20", f"type code {code} requires item VAT categories E, O or Z, found {bad}")
     if kind == "credit-note" and text(root, "cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID") is None:
         fail("PINT-AE-F19", "BillingReference/InvoiceDocumentReference/ID is missing")
     return out

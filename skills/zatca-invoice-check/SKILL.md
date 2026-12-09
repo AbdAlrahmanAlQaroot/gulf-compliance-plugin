@@ -5,7 +5,7 @@ description: Check a repository's sample or generated ZATCA (Saudi e-invoicing, 
 
 # ZATCA invoice check
 
-Runs a deterministic, offline checker over UBL invoice XML files. It covers a subset of the official ZATCA validation rules (about 40 BR-KSA and EN 16931 rules). It is a pre-check: the official ZATCA SDK or sandbox is the authority. Never tell the user an invoice is "ZATCA compliant" or "will be accepted"; report which rules passed or failed.
+Runs a deterministic, offline checker over UBL invoice XML files. It covers a subset of the official ZATCA validation rules (46 BR-KSA and EN 16931 rules (`--list-rules` prints them)). It is a pre-check: the official ZATCA SDK or sandbox is the authority. Never tell the user an invoice is "ZATCA compliant" or "will be accepted"; report which rules passed or failed.
 
 ## Steps
 

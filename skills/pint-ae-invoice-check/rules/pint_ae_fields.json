@@ -80,7 +80,7 @@
     },
     {
       "id": "PINT-AE-F12",
-      "title": "Seller address needs street, city, emirate code (CountrySubentity) and country AE",
+      "title": "Seller address needs street, city, emirate code (CountrySubentity) and country code",
       "spec_ref": "IBG-05",
       "severity": "error",
       "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
@@ -133,6 +133,13 @@
       "spec_ref": "IBT-025",
       "severity": "warning",
       "source": "PINT-AE Billing specification term ids (IBT, IBG, BTAE) as annotated in the official PINT-AE example documents; confirm against the current PINT-AE specification"
+    },
+    {
+      "id": "PINT-AE-F20",
+      "title": "Document type code 480 or 81 requires item VAT categories E, O or Z",
+      "spec_ref": "IBT-003",
+      "severity": "error",
+      "source": "Observed against the uae-einvoice validator (Schematron rule ibr-122-ae); confirm against the current PINT-AE specification"
     }
   ]
 }

@@ -38,7 +38,7 @@ Exit codes: 0 clean, 1 findings, 2 unreadable input or tool failure.
 
 ## Optional: official PINT-AE validation
 
-Build the [uae-einvoice](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice) CLI from source (it needs JDK 21 and is not on Maven Central yet), then set `UAE_EINVOICE_CLI` to it, pass `--cli`, or put it on `PATH`.
+Build the [uae-einvoice](https://github.com/AbdAlrahmanAlQaroot/uae-einvoice) CLI from source (it needs JDK 21; the library is on Maven Central as io.github.abdalrahmanalqaroot:uae-einvoice:0.1.0), then set `UAE_EINVOICE_CLI` to it, pass `--cli`, or put it on `PATH`.
 
 ## Tests
 
